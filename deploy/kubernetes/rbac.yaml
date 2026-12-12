@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: finops-sa, namespace: finops}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: finops-role, namespace: finops}
+rules:
+- apiGroups: [""]
+  resources: ["pods","services","configmaps"]
+  verbs: ["get","list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: finops-rb, namespace: finops}
+subjects: [{kind: ServiceAccount, name: finops-sa, namespace: finops}]
+roleRef: {kind: Role, name: finops-role, apiGroup: rbac.authorization.k8s.io}

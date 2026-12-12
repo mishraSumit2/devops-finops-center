@@ -1,0 +1,27 @@
+import axios from 'axios'
+const api = axios.create({ baseURL: (import.meta as any).env.VITE_API_URL || 'http://localhost:8000' })
+export const fetchOverview = () => api.get('/api/overview').then(r=>r.data)
+export const fetchTrends = (days=30) => api.get(`/api/costs/trends?days=${days}`).then(r=>r.data)
+export const fetchDroplets = (page=1, per_page=20) => api.get(`/api/infrastructure/droplets?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchVolumes = (page=1, per_page=20) => api.get(`/api/infrastructure/volumes?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchLBs = (page=1, per_page=20) => api.get(`/api/infrastructure/load-balancers?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchSpaces = () => api.get('/api/infrastructure/spaces').then(r=>r.data)
+export const fetchRegistries = () => api.get('/api/infrastructure/registries').then(r=>r.data)
+export const fetchGithubActions = () => api.get('/api/github/actions').then(r=>r.data)
+export const fetchWorkflows = (page=1, per_page=20) => api.get(`/api/github/workflows?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchArtifacts = (page=1, per_page=20) => api.get(`/api/github/artifacts?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchPackages = (page=1, per_page=20) => api.get(`/api/github/packages?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchServices = (params?:any) => { const p=params?.page||1; const pp=params?.per_page||20; const q=new URLSearchParams({page:String(p), per_page:String(pp)}); if(params?.env) q.set('env',params.env); if(params?.status) q.set('status',params.status); if(params?.search) q.set('search',params.search); return api.get(`/api/services?${q}`).then(r=>r.data) }
+export const fetchK8sClusters = () => api.get('/api/kubernetes/clusters').then(r=>r.data)
+export const fetchK8sNodes = (page=1, per_page=20) => api.get(`/api/kubernetes/nodes?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchK8sPods = (page=1, per_page=20, namespace?:string) => api.get(`/api/kubernetes/pods?page=${page}&per_page=${per_page}${namespace?`&namespace=${namespace}`:''}`).then(r=>r.data)
+export const fetchDockerContainers = () => api.get('/api/docker/containers').then(r=>r.data)
+export const fetchDockerServers = () => api.get('/api/docker/servers').then(r=>r.data)
+export const fetchOptimization = (page=1, per_page=20) => api.get(`/api/optimization?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchBudgets = () => api.get('/api/budgets').then(r=>r.data)
+export const fetchAlerts = (page=1, per_page=20) => api.get(`/api/alerts?page=${page}&per_page=${per_page}`).then(r=>r.data)
+export const fetchCollection = () => api.get('/api/collection/status').then(r=>r.data)
+export const fetchEnvironments = () => api.get('/api/environments').then(r=>r.data)
+export const search = (q:string) => api.get(`/api/search?q=${q}`).then(r=>r.data)
+export const unwrap = (res:any) => res?.items ?? res // paginated {items,total} or plain array
+export default api
